@@ -1,0 +1,11 @@
+# Python / Virtualenv
+venv/
+__pycache__/
+*.pyc
+.env
+sql_app.db
+
+# Machine Learning Model
+model/
+dataset/
+*.pkl
