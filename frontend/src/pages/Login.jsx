@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const Login = () => {
   const [username, setUsername] = useState('');
@@ -8,6 +9,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { login } = useContext(AuthContext);
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -18,57 +20,58 @@ const Login = () => {
       await login(username, password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Login failed. Check your credentials.');
+      setError(err.response?.data?.detail || t('loginFailed'));
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="flex justify-center items-center min-h-[70vh]">
-      <div className="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Welcome Back</h2>
-          <p className="text-slate-400">Sign in to your account</p>
+    <div className="flex min-h-[75vh] items-center justify-center">
+      <div className="panel w-full max-w-md rounded-2xl p-8 shadow-2xl">
+        <div className="mb-8 text-center">
+          <h2 className="section-title mb-2 text-3xl font-bold text-white">{t('loginTitle')}</h2>
+          <p className="text-zinc-400">{t('loginSubtitle')}</p>
         </div>
-        {error && <div className="bg-red-500/10 border border-red-500/50 text-red-400 p-3 rounded mb-4 text-sm text-center">{error}</div>}
+        {error && <div className="mb-4 rounded border border-rose-500/50 bg-rose-500/10 p-3 text-center text-sm text-rose-300">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Email or Username</label>
+            <label className="mb-1 block text-sm font-medium text-zinc-300">{t('loginUserLabel')}</label>
             <input
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              className="input-brand w-full rounded-lg px-4 py-3 text-white transition-all"
               required
-              placeholder="Enter your email or username"
+              placeholder={t('loginUserPlaceholder')}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">Password</label>
+            <label className="mb-1 block text-sm font-medium text-zinc-300">{t('loginPasswordLabel')}</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              className="input-brand w-full rounded-lg px-4 py-3 text-white transition-all"
               required
-              placeholder="Enter your password"
+              placeholder={t('loginPasswordPlaceholder')}
             />
           </div>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-lg shadow-blue-500/30 flex justify-center items-center disabled:opacity-70"
+            className="btn-brand flex w-full items-center justify-center rounded-lg px-4 py-3 font-semibold text-white transition disabled:opacity-70"
           >
             {isSubmitting ? (
-              <span className="h-5 w-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+              <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
             ) : (
-              "Sign In"
+              t('loginSubmit')
             )}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-slate-400">
-          Don't have an account? <Link to="/register" className="text-primary hover:text-blue-400 transition ml-1">Sign up</Link>
+        <p className="mt-6 text-center text-sm text-zinc-400">
+          {t('loginNeedAccount')}
+          <Link to="/register" className="ml-1 text-primary transition hover:text-orange-300">{t('loginCreateOne')}</Link>
         </p>
       </div>
     </div>

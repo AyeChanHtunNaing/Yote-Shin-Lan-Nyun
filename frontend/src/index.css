@@ -1,9 +1,94 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Archivo:wght@500;600;700&display=swap");
+@import "tailwindcss";
 
-@layer base {
-  body {
-    @apply bg-slate-900 text-slate-50 font-sans antialiased;
-  }
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #ff6a3d;
+  --color-secondary: #0f172a;
+  --color-accent: #2dd4bf;
+  --color-surface: #111827;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 106, 61, 0.22), transparent 36%),
+    radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.18), transparent 34%),
+    radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.14), transparent 38%),
+    linear-gradient(135deg, #020617 0%, #0b1120 45%, #020617 100%);
+  color: var(--color-zinc-100);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+  z-index: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(165deg, rgba(17, 24, 39, 0.92), rgba(12, 19, 35, 0.88));
+  backdrop-filter: blur(12px);
+}
+
+.hero-gradient {
+  background: linear-gradient(120deg, rgba(255, 106, 61, 0.17), rgba(45, 212, 191, 0.12) 48%, rgba(56, 189, 248, 0.12));
+}
+
+.btn-brand {
+  background: linear-gradient(110deg, #ff6a3d, #ff845b);
+  box-shadow: 0 10px 24px rgba(255, 106, 61, 0.3);
+}
+
+.btn-brand:hover {
+  filter: brightness(1.05);
+}
+
+.input-brand {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(2, 6, 23, 0.78);
+}
+
+.input-brand:focus {
+  border-color: rgba(255, 106, 61, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 106, 61, 0.2);
+  outline: none;
+}
+
+.movie-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(170deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.9));
+}
+
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
 }

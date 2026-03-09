@@ -14,6 +14,7 @@ from ..database import get_db
 from ..schemas import schemas
 from ..api.deps import get_current_user
 from ..models import models
+from ..services.posters import enrich_movies_with_posters
 
 router = APIRouter(prefix="/recommendations", tags=["recommendations"])
 
@@ -33,6 +34,7 @@ def get_user_recommendations(db: Session = Depends(get_db), current_user: schema
     movies = db.query(models.Movie).filter(models.Movie.id.in_(recommended_ids)).all()
     movie_dict = {m.id: m for m in movies}
     sorted_movies = [movie_dict[mid] for mid in recommended_ids if mid in movie_dict]
+    enrich_movies_with_posters(db, sorted_movies)
     
     return {"items": sorted_movies, "explanation": "Because of your ratings, we think you'll like these:"}
 
@@ -48,5 +50,6 @@ def get_similar_movies(movie_id: int, db: Session = Depends(get_db)):
     movies = db.query(models.Movie).filter(models.Movie.id.in_(similar_ids)).all()
     movie_dict = {m.id: m for m in movies}
     sorted_movies = [movie_dict[mid] for mid in similar_ids if mid in movie_dict]
+    enrich_movies_with_posters(db, sorted_movies)
     
     return {"items": sorted_movies, "explanation": "Similar to what you are viewing:"}
